@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎤 SpeakEnglish Kids – Practice Speaking English!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== FLOATING BACKGROUND SHAPES ===== -->
+  <div class="bg-shapes" aria-hidden="true">
+    <div class="shape shape-circle shape-1"></div>
+    <div class="shape shape-circle shape-2"></div>
+    <div class="shape shape-star shape-3">★</div>
+    <div class="shape shape-triangle shape-4"></div>
+    <div class="shape shape-circle shape-5"></div>
+    <div class="shape shape-star shape-6">✦</div>
+    <div class="shape shape-square shape-7"></div>
+    <div class="shape shape-circle shape-8"></div>
+  </div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-emoji">🎤</span>
+      <span class="logo-text">Speak<span class="logo-kids">English</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#hero" class="nav-link active" data-section="hero">🏠 Home</a></li>
+      <li><a href="#exercises" class="nav-link" data-section="exercises">🎯 Practice</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle navigation" id="navToggle">☰</button>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🎤 For Kids Ages 7–10</div>
+      <h1 class="hero-title">
+        Speak English<br />
+        <span class="hero-title-accent">Like a Star!</span>
+      </h1>
+      <p class="hero-subtitle">
+        Practice speaking English with fun games! Talk to the microphone and improve your pronunciation!
+      </p>
+      <div class="hero-buttons">
+        <a href="#exercises" class="btn btn-primary">🎤 Start Speaking</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">6</span>
+          <span class="stat-label">Activities</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">200+</span>
+          <span class="stat-label">Words</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">3</span>
+          <span class="stat-label">Levels</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-illustration">
+      <div class="illustration-circle">
+        <div class="illustration-inner">
+          <span class="illus-emoji illus-1">🎤</span>
+          <span class="illus-emoji illus-2">🗣️</span>
+          <span class="illus-emoji illus-3">💬</span>
+          <span class="illus-emoji illus-4">📢</span>
+          <span class="illus-emoji illus-5">🌟</span>
+          <span class="illus-emoji illus-6">🎯</span>
+          <div class="illus-center">🦁</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MIC PERMISSION BANNER ===== -->
+  <div class="mic-banner hidden" id="micBanner">
+    <div class="mic-banner-content">
+      <span class="mic-banner-icon">🎙️</span>
+      <span class="mic-banner-text">Microphone access is needed for speaking exercises.</span>
+      <button class="btn btn-small btn-primary" id="micAllow">🎤 Allow Microphone</button>
+      <button class="mic-banner-close" id="micClose">✕</button>
+    </div>
+  </div>
+
+  <!-- ===== EXERCISES SECTION ===== -->
+  <section class="section" id="exercises">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">🎯 Speaking Practice</div>
+        <h2 class="section-title">Fun <span class="accent">Activities</span></h2>
+        <p class="section-desc">Choose an activity and start speaking! Use your microphone.</p>
+      </div>
+
+      <!-- Activity selector -->
+      <div class="game-selector">
+        <button class="game-tab active" data-game="picture">🎤 Picture Speak</button>
+        <button class="game-tab" data-game="repeat">🗣️ Repeat After Me</button>
+        <button class="game-tab" data-game="qa">💬 Quick Q&A</button>
+        <button class="game-tab" data-game="speed">⏱️ Speed Challenge</button>
+        <button class="game-tab" data-game="roleplay">🎭 Roleplay</button>
+        <button class="game-tab" data-game="readaloud">📖 Read Aloud</button>
+      </div>
+
+      <!-- ========== PICTURE SPEAK ========== -->
+      <div class="game-panel active" id="game-picture">
+        <div class="game-toolbar">
+          <div class="game-info">
+            <span class="info-badge">🎤 Word <strong id="picNum">1</strong>/10</span>
+            <span class="info-badge">⭐ Score: <strong id="picScore">0</strong></span>
+          </div>
+          <div class="game-controls">
+            <select id="picCategory" class="game-select">
+              <option value="all">All Categories</option>
+              <option value="animals">🐾 Animals</option>
+              <option value="fruits">🍎 Fruits</option>
+              <option value="colors">🎨 Colors</option>
+              <option value="school">🏫 School</option>
+              <option value="food">🍽️ Food</option>
+              <option value="body">👤 Body</option>
+              <option value="vehicles">🚗 Vehicles</option>
+              <option value="weather">🌤️ Weather</option>
+            </select>
+            <button class="btn btn-small btn-primary" id="picStart">▶ New Game</button>
+          </div>
+        </div>
+        <div class="exercise-container" id="pictureContainer">
+          <div class="exercise-emoji" id="picEmoji">🐱</div>
+          <p class="exercise-hint" id="picHint">Say the name of this animal!</p>
+          <div class="mic-area">
+            <button class="mic-btn" id="picMicBtn">
+              <span class="mic-icon">🎙️</span>
+              <span class="mic-label">Tap to Speak</span>
+            </button>
+            <div class="speech-wave hidden" id="picWave">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="speech-result hidden" id="picSpeechResult">
+            <p class="you-said">You said: <strong id="picYouSaid"></strong></p>
+          </div>
+          <div class="exercise-feedback" id="picFeedback"></div>
+          <div class="exercise-actions">
+            <button class="btn btn-small btn-secondary" id="picHintBtn">💡 Show Hint</button>
+            <button class="btn btn-small btn-secondary" id="picListenBtn">🔊 Listen</button>
+            <button class="btn btn-small btn-primary hidden" id="picNextBtn">➡️ Next</button>
+          </div>
+        </div>
+        <div class="game-result hidden" id="picResult">
+          <div class="result-card">
+            <div class="result-emoji" id="picResultEmoji">🏆</div>
+            <h3 class="result-title" id="picResultTitle">Great Speaking!</h3>
+            <p class="result-stats">You said <strong id="picFinalScore">0</strong> out of 10 words correctly</p>
+            <button class="btn btn-primary" id="picPlayAgain">🔄 Play Again</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== REPEAT AFTER ME ========== -->
+      <div class="game-panel" id="game-repeat">
+        <div class="game-toolbar">
+          <div class="game-info">
+            <span class="info-badge">🗣️ Sentence <strong id="repNum">1</strong>/10</span>
+            <span class="info-badge">⭐ Score: <strong id="repScore">0</strong></span>
+          </div>
+          <div class="game-controls">
+            <select id="repLevel" class="game-select">
+              <option value="1">Level 1 – Easy</option>
+              <option value="2">Level 2 – Medium</option>
+              <option value="3">Level 3 – Hard</option>
+            </select>
+            <button class="btn btn-small btn-primary" id="repStart">▶ New Game</button>
+          </div>
+        </div>
+        <div class="exercise-container" id="repeatContainer">
+          <div class="exercise-emoji" id="repEmoji">🐱</div>
+          <p class="exercise-prompt">Listen carefully, then repeat!</p>
+          <button class="btn btn-primary listen-play-btn" id="repPlayBtn">🔊 Listen</button>
+          <div class="sentence-display hidden" id="repSentence">
+            <p id="repText" class="sentence-text"></p>
+          </div>
+          <div class="mic-area">
+            <button class="mic-btn" id="repMicBtn">
+              <span class="mic-icon">🎙️</span>
+              <span class="mic-label">Tap to Speak</span>
+            </button>
+            <div class="speech-wave hidden" id="repWave">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="speech-result hidden" id="repSpeechResult">
+            <p class="you-said">You said: <strong id="repYouSaid"></strong></p>
+          </div>
+          <div class="accuracy-bar hidden" id="repAccuracy">
+            <div class="accuracy-label">Accuracy:</div>
+            <div class="accuracy-track"><div class="accuracy-fill" id="repAccFill"></div></div>
+            <div class="accuracy-pct" id="repAccPct">0%</div>
+          </div>
+          <div class="exercise-feedback" id="repFeedback"></div>
+          <div class="exercise-actions">
+            <button class="btn btn-small btn-secondary" id="repShowBtn">👁️ Show Text</button>
+            <button class="btn btn-small btn-primary hidden" id="repNextBtn">➡️ Next</button>
+          </div>
+        </div>
+        <div class="game-result hidden" id="repResult">
+          <div class="result-card">
+            <div class="result-emoji" id="repResultEmoji">🏆</div>
+            <h3 class="result-title" id="repResultTitle">Great Repeating!</h3>
+            <p class="result-stats">You repeated <strong id="repFinalScore">0</strong> out of 10 correctly</p>
+            <button class="btn btn-primary" id="repPlayAgain">🔄 Play Again</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== QUICK Q&A ========== -->
+      <div class="game-panel" id="game-qa">
+        <div class="game-toolbar">
+          <div class="game-info">
+            <span class="info-badge">💬 Question <strong id="qaNum">1</strong>/10</span>
+            <span class="info-badge">⭐ Score: <strong id="qaScore">0</strong></span>
+          </div>
+          <div class="game-controls">
+            <button class="btn btn-small btn-primary" id="qaStart">▶ New Game</button>
+          </div>
+        </div>
+        <div class="exercise-container" id="qaContainer">
+          <div class="exercise-emoji" id="qaEmoji">🌤️</div>
+          <div class="qa-question-box">
+            <p class="qa-question" id="qaQuestion">What color is the sky?</p>
+          </div>
+          <button class="btn btn-secondary listen-play-btn" id="qaListenBtn">🔊 Listen to Question</button>
+          <div class="mic-area">
+            <button class="mic-btn" id="qaMicBtn">
+              <span class="mic-icon">🎙️</span>
+              <span class="mic-label">Tap to Answer</span>
+            </button>
+            <div class="speech-wave hidden" id="qaWave">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="speech-result hidden" id="qaSpeechResult">
+            <p class="you-said">You said: <strong id="qaYouSaid"></strong></p>
+          </div>
+          <div class="exercise-feedback" id="qaFeedback"></div>
+          <div class="exercise-actions">
+            <button class="btn btn-small btn-secondary" id="qaHintBtn">💡 Show Hint</button>
+            <button class="btn btn-small btn-primary hidden" id="qaNextBtn">➡️ Next</button>
+          </div>
+        </div>
+        <div class="game-result hidden" id="qaResult">
+          <div class="result-card">
+            <div class="result-emoji" id="qaResultEmoji">🏆</div>
+            <h3 class="result-title" id="qaResultTitle">Smart Answers!</h3>
+            <p class="result-stats">You answered <strong id="qaFinalScore">0</strong> out of 10 correctly</p>
+            <button class="btn btn-primary" id="qaPlayAgain">🔄 Play Again</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== SPEED CHALLENGE ========== -->
+      <div class="game-panel" id="game-speed">
+        <div class="game-toolbar">
+          <div class="game-info">
+            <span class="info-badge">⏱️ Time: <strong id="speedTimer">30</strong>s</span>
+            <span class="info-badge">✅ Correct: <strong id="speedCorrect">0</strong></span>
+            <span class="info-badge">📊 Total: <strong id="speedTotal">0</strong></span>
+          </div>
+          <div class="game-controls">
+            <select id="speedTime" class="game-select">
+              <option value="30">30 seconds</option>
+              <option value="45">45 seconds</option>
+              <option value="60">60 seconds</option>
+            </select>
+            <button class="btn btn-small btn-primary" id="speedStart">▶ Start!</button>
+          </div>
+        </div>
+        <div class="exercise-container" id="speedContainer">
+          <div class="speed-ready" id="speedReady">
+            <div class="speed-emoji">⚡</div>
+            <p class="speed-instruction">Say the word for each picture as fast as you can!<br/>The microphone will stay on until time runs out.</p>
+            <button class="btn btn-primary" id="speedGoBtn">🎤 GO!</button>
+          </div>
+          <div class="speed-game hidden" id="speedGame">
+            <div class="speed-card">
+              <div class="exercise-emoji speed-emoji-big" id="speedEmoji">🐱</div>
+              <p class="speed-word-hint" id="speedHint"></p>
+            </div>
+            <div class="speed-mic-active">
+              <div class="speech-wave active" id="speedWave">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <p class="speed-listening">🎙️ Listening...</p>
+            </div>
+            <div class="speech-result" id="speedSpeechResult">
+              <p class="you-said">You said: <strong id="speedYouSaid">...</strong></p>
+            </div>
+            <div class="exercise-feedback" id="speedFeedback"></div>
+          </div>
+        </div>
+        <div class="game-result hidden" id="speedResult">
+          <div class="result-card">
+            <div class="result-emoji" id="speedResultEmoji">🏆</div>
+            <h3 class="result-title" id="speedResultTitle">Speed Star!</h3>
+            <p class="result-stats">You said <strong id="speedFinalCorrect">0</strong> words correctly in <strong id="speedFinalTime">30</strong>s</p>
+            <button class="btn btn-primary" id="speedPlayAgain">🔄 Play Again</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== ROLEPLAY ========== -->
+      <div class="game-panel" id="game-roleplay">
+        <div class="game-toolbar">
+          <div class="game-info">
+            <span class="info-badge">🎭 Dialogue <strong id="rpStep">0</strong>/<strong id="rpTotal">0</strong></span>
+          </div>
+          <div class="game-controls">
+            <select id="rpScenario" class="game-select"></select>
+            <button class="btn btn-small btn-primary" id="rpStart">▶ Start</button>
+          </div>
+        </div>
+        <div class="exercise-container" id="roleplayContainer">
+          <div class="rp-scenario-info" id="rpInfo">
+            <div class="exercise-emoji" id="rpEmoji">🍽️</div>
+            <h3 class="rp-title" id="rpTitle">At the Restaurant</h3>
+            <p class="rp-desc" id="rpDesc">You are at a restaurant. The waiter asks you questions.</p>
+          </div>
+          <div class="rp-chat" id="rpChat"></div>
+          <div class="rp-input hidden" id="rpInput">
+            <p class="rp-hint" id="rpHint">💡 Say something...</p>
+            <div class="mic-area">
+              <button class="mic-btn" id="rpMicBtn">
+                <span class="mic-icon">🎙️</span>
+                <span class="mic-label">Tap to Speak</span>
+              </button>
+              <div class="speech-wave hidden" id="rpWave">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="speech-result hidden" id="rpSpeechResult">
+              <p class="you-said">You said: <strong id="rpYouSaid"></strong></p>
+            </div>
+            <div class="exercise-feedback" id="rpFeedback"></div>
+          </div>
+        </div>
+        <div class="game-result hidden" id="rpResult">
+          <div class="result-card">
+            <div class="result-emoji" id="rpResultEmoji">🎉</div>
+            <h3 class="result-title" id="rpResultTitle">Great Conversation!</h3>
+            <p class="result-stats" id="rpResultStats">You completed the roleplay!</p>
+            <button class="btn btn-primary" id="rpPlayAgain">🔄 Try Another</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== READ ALOUD ========== -->
+      <div class="game-panel" id="game-readaloud">
+        <div class="game-toolbar">
+          <div class="game-info">
+            <span class="info-badge">📖 Text <strong id="raNum">1</strong>/<strong id="raTotal">5</strong></span>
+            <span class="info-badge">⭐ Score: <strong id="raScore">0</strong></span>
+          </div>
+          <div class="game-controls">
+            <select id="raLevel" class="game-select">
+              <option value="1">Level 1 – Easy</option>
+              <option value="2">Level 2 – Medium</option>
+              <option value="3">Level 3 – Hard</option>
+            </select>
+            <button class="btn btn-small btn-primary" id="raStart">▶ New Game</button>
+          </div>
+        </div>
+        <div class="exercise-container" id="readAloudContainer">
+          <div class="exercise-emoji" id="raEmoji">🐱</div>
+          <h3 class="ra-title" id="raTitle">The Cat</h3>
+          <div class="ra-text-box">
+            <p class="ra-text" id="raText">The cat sits on the mat.</p>
+          </div>
+          <div class="exercise-actions" style="margin-bottom: 1rem;">
+            <button class="btn btn-small btn-secondary" id="raListenBtn">🔊 Listen First</button>
+          </div>
+          <div class="mic-area">
+            <button class="mic-btn" id="raMicBtn">
+              <span class="mic-icon">🎙️</span>
+              <span class="mic-label">Tap to Read Aloud</span>
+            </button>
+            <div class="speech-wave hidden" id="raWave">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="speech-result hidden" id="raSpeechResult">
+            <p class="you-said">You said: <strong id="raYouSaid"></strong></p>
+          </div>
+          <div class="accuracy-bar hidden" id="raAccuracy">
+            <div class="accuracy-label">Accuracy:</div>
+            <div class="accuracy-track"><div class="accuracy-fill" id="raAccFill"></div></div>
+            <div class="accuracy-pct" id="raAccPct">0%</div>
+          </div>
+          <div class="ra-word-compare hidden" id="raCompare"></div>
+          <div class="exercise-feedback" id="raFeedback"></div>
+          <div class="exercise-actions">
+            <button class="btn btn-small btn-primary hidden" id="raNextBtn">➡️ Next</button>
+          </div>
+        </div>
+        <div class="game-result hidden" id="raResult">
+          <div class="result-card">
+            <div class="result-emoji" id="raResultEmoji">🏆</div>
+            <h3 class="result-title" id="raResultTitle">Great Reading!</h3>
+            <p class="result-stats">You read <strong id="raFinalScore">0</strong> out of <strong id="raFinalTotal">5</strong> passages well</p>
+            <button class="btn btn-primary" id="raPlayAgain">🔄 Play Again</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span class="logo-emoji">🎤</span>
+          <span class="logo-text">Speak<span class="logo-kids">English</span></span>
+        </div>
+        <p class="footer-tagline">Practice speaking English every day! 🌟</p>
+        <div class="footer-shapes" aria-hidden="true">
+          <span>🎤</span><span>🗣️</span><span>💬</span><span>🌟</span><span>🎯</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== BROWSER SUPPORT MODAL ===== -->
+  <div class="modal hidden" id="noSpeechModal">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-emoji">😕</div>
+      <h3>Speech Recognition Not Supported</h3>
+      <p>Your browser doesn't support speech recognition. Please use <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> for the best experience.</p>
+      <button class="btn btn-primary" id="modalClose">OK</button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/picture-speak.js"></script>
+  <script src="js/repeat.js"></script>
+  <script src="js/qa.js"></script>
+  <script src="js/speed.js"></script>
+  <script src="js/roleplay.js"></script>
+  <script src="js/read-aloud.js"></script>
+</body>
+</html>
